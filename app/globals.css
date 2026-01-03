@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* Layout */
+.container {
+  max-width: 900px;
+  padding: 2rem;
+  background: var(--background);
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.input {
+  width: 100%;
+  height: 120px;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.generateBtn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+
+.generateBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  margin-top: 0.5rem;
+}
+
+/* Results */
+.resultsRow {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.resultBox {
+  flex: 1;
+  padding: 1.2rem;
+  border-radius: 16px;
+  background: var(--background);
+  border: 1px solid #e5e7eb;
+  position: relative;
+}
+
+.resultBox pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+.copyBtn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: none;
+  background: #111;
+  color: white;
+  cursor: pointer;
+}
+
+/* Glowing outlines ONLY (outside the box) */
+.glow-1 {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+}
+
+.glow-2 {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+}
+
+.glow-3 {
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+}
+
+/* Dark mode fix */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0a0a0a;
+    color: #ededed;
+  }
+
+  .resultBox {
+    background: #111;
+    color: #ededed;
+    border-color: #333;
+  }
+
+  .copyBtn {
+    background: #2563eb;
+  }
+}
